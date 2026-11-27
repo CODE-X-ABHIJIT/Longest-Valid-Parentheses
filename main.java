@@ -1,0 +1,55 @@
+import java.util.Scanner;
+
+public class main {
+
+    public static int longestValidParentheses(String s) {
+        int left = 0, right = 0, maxLength = 0;
+
+        // Left to right
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                left++;
+            } else {
+                right++;
+            }
+
+            if (left == right) {
+                maxLength = Math.max(maxLength, 2 * right);
+            } else if (right > left) {
+                left = right = 0;
+            }
+        }
+
+        left = right = 0;
+
+        // Right to left
+        for (int i = s.length() - 1; i >= 0; i--) {
+            if (s.charAt(i) == '(') {
+                left++;
+            } else {
+                right++;
+            }
+
+            if (left == right) {
+                maxLength = Math.max(maxLength, 2 * left);
+            } else if (left > right) {
+                left = right = 0;
+            }
+        }
+
+        return maxLength;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter parentheses string: ");
+        String s = sc.nextLine();
+
+        int result = longestValidParentheses(s);
+
+        System.out.println("Longest valid parentheses length: " + result);
+
+        sc.close();
+    }
+}
